@@ -297,6 +297,14 @@ export async function controlBike(req, res) {
       }
     }
 
+    if (!bike && !vehicleUuid) {
+      return res.status(404).json({
+        success: false,
+        bikeCode: rawBikeCode,
+        message: `Bike code '${rawBikeCode}' not found. Scan the bike QR code or enter the full code (e.g. TNA042).`,
+      });
+    }
+
     // SAFE TEST / DRY RUN MODE: Test end-to-end without sending real requests to physical hardware
     if (isDryRun) {
       console.log(`[Keyless] DRY-RUN / SIMULATION MODE active for ${rawBikeCode}. Physical hardware bypassed.`);

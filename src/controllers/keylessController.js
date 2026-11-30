@@ -11,9 +11,10 @@ const LOCONAV_TOKEN = process.env.LOCONAV_TOKEN || "ZBC5heBXfKDx8qcGWcjy";
  */
 function normalizeBikeCode(code) {
   if (!code) return "";
-  let c = String(code).trim().toUpperCase();
-  if (/^\d{1,3}$/.test(c)) {
-    c = `TNA${c.padStart(3, "0")}`;
+  let c = String(code).trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const match = c.match(/^(?:TNA|TN|TA)?(\d{1,3})$/);
+  if (match) {
+    c = `TNA${match[1].padStart(3, "0")}`;
   }
   return c;
 }

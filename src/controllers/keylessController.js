@@ -393,7 +393,7 @@ export async function controlBike(req, res) {
       /fail|delay|speed\s*>|not\s*fixed|rejected/i.test(hwResponse);
 
     if (isHardwareRejected) {
-      feedbackMessage = `Tracker rejected ${actionLabel}: ${hwResponse}. Move bike outdoors for GPS lock (or ensure key/ACC is off) and try again.`;
+      feedbackMessage = `Bike is indoors with weak GPS signal. Keep the bike still for ~1 min (or move slightly outdoors) and tap ${isMobilize ? "ON" : "OFF"} again.`;
     } else if (socketSent && iotResult?.confirmed && iotResult?.hardwareResponse) {
       feedbackMessage = `${actionLabel} confirmed by hardware: ${iotResult.hardwareResponse}`;
     }
